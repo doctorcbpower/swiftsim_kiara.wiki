@@ -16,6 +16,8 @@ and
 
 The final set of options are necessary for compiling on Mac OS X with a clang based compiler.
 
+***
+
 ## Notes for modifying SWIFT
 
 1. The files to work on have .h suffixes - they contain both function prototypes and inline implementations.
