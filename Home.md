@@ -1,7 +1,7 @@
 ## Installation Notes
 1. [Mac OS X](Installation-Notes#installing-on-mac-os-x)
-2. Pawsey Setonix
-3. Ngarrgu Tindebeek
+2. [Pawsey Setonix](Installation-Notes#installing-on-pawsey-setonix)
+3. [Ngarrgu Tindebeek](Installation-Notes#installing-on-ngarrgu-tindebeek)
 
 ## Notes for modifying SWIFT
 
