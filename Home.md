@@ -3,6 +3,9 @@
 2. [Pawsey Setonix](Installation-Notes#installing-on-pawsey-setonix)
 3. [Ngarrgu Tindebeek](Installation-Notes#installing-on-ngarrgu-tindebeek)
 
+## ObsidianAGN - spin-dependent feedback
+1. [Initialise the black hole](Home##initialise-the-black-hole)
+
 ## Notes for modifying SWIFT
 
 1. The files to work on have .h suffixes - they contain both function prototypes and inline implementations.
@@ -37,7 +40,7 @@
 
 ## Code Modifications
 
-1. Initialise the black hole
+### Initialise the black hole
 
 In `black_holes/Obsidian/black_hole_properties.h`, add the following
 
