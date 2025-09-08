@@ -1,3 +1,7 @@
+## Installation Notes
+1. Mac OS X 
+2. Pawsey Setonix
+3. Ngarrgu Tindebeek
 
 ## Notes for modifying SWIFT
 
