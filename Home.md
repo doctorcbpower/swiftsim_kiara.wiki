@@ -4,7 +4,7 @@
 3. [Ngarrgu Tindebeek](Installation-Notes#installing-on-ngarrgu-tindebeek)
 
 ## ObsidianAGN - spin-dependent feedback
-1. [Initialise the black hole](Home##initialise-the-black-hole)
+1. [Initialise the black hole](Home#initialise-the-black-hole)
 
 ## Notes for modifying SWIFT
 
