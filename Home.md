@@ -1,5 +1,5 @@
 ## Installation Notes
-1. Mac OS X 
+1. [Mac OS X](Installation-Notes#installing-on-mac-os-x)
 2. Pawsey Setonix
 3. Ngarrgu Tindebeek
 
