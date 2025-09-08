@@ -106,4 +106,4 @@ and
 
 >   /* End of CBP update */ 
 
-in black_holes_create_from_gas 
+Note that you'll need to add `ObsidianAGN:subgrid_seed_spin` to the parameter file (with a value between 0 and 1).
