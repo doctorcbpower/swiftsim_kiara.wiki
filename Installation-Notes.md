@@ -2,4 +2,4 @@
 
 ## Installing on Pawsey Setonix
 
-## Installing on Ngarru Tindebeek
+## Installing on Ngarrgu Tindebeek
