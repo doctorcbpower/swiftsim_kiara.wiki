@@ -35,3 +35,17 @@ Make sure the following modules are loaded;
 4. To run, use this [bash submission script](https://www.dropbox.com/scl/fi/dmbk36c5gbvlu37odtfzm/submit_on_setonix.bash?rlkey=lir2yvnvvc15i1jkkoxn0tfrj&dl=0) which uses 64 cores on a node - 2 MPI ranks and 32 threads per rank.
 
 ## Installing on Ngarrgu Tindebeek
+
+Make sure the following modules are loaded;
+
+> module load openmpi/5.0.8 gcc/system fftw3/3.3.10-nci1 gsl/2.7.1 hdf5/1.10.7
+
+1. To install grackle, use the kiara branch with crackle and use [Make.mach.nt](https://www.dropbox.com/scl/fi/u0loa5f1xd0q9pnut4x09/Make.mach.nt?rlkey=5adfikmpljqvoz8a9n2iikym2&dl=0).
+
+2. To configure swiftsim_kiara, modify the configure.ac as recommended by Balu.
+
+3. Configure with
+
+> ./configure LIBS="-lmetis" CFLAGS="-O2 -Wno-stringop-overflow" --enable-mpi --with-subgrid=Obsidian --enable-obsidian-debugging-checks --with-hydro=gasoline --with-kernel=wendland-C2 --with-hdf5 --with-grackle=/software/projects/pawsey1164/cpower/grackle_kiara --with-parmetis --with-fftw
+
+4. To run, use this [bash submission script](https://www.dropbox.com/scl/fi/x63knnvmcni3hqi5nbgvw/submit_on_nt.bash?rlkey=e5qa3t4okseqz6ivwyserkjql&dl=0) which uses 32 cores on a node - 8 MPI ranks and 4 threads per rank.
