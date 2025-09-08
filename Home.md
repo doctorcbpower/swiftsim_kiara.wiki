@@ -44,35 +44,42 @@
 
 In `black_holes/Obsidian/black_hole_properties.h`, add the following
 
-```struct black_holes_props {}
+```
+struct black_holes_props {}
 
-float subgrid_seed_spin;```
+float subgrid_seed_spin;
+```
 
 and 
 
-```black_hole_props_init() 
+```
+black_hole_props_init() 
 
 /* Get subgrid_seed_spin to initlialise BH spin on creation from a gas element */
    bp->subgrid_seed_spin = parser_get_param_float(params, "ObsidianAGN:subgrid_seed_spin");
    if ((bp->subgrid_seed_spin <= 0.) || (bp->subgrid_seed_spin > 1.)) {
      error("The BH seed spin parameter must be strictly between 0 and 1, "
          "not %f",
-         bp->subgrid_seed_spin);```
+         bp->subgrid_seed_spin);
+```
    
 
 In `black_holes/Obsidian/black_holes.h` add the following,   
 
-```black_holes_init_bpart()
+```
+black_holes_init_bpart()
  
  /* CBP - allow for jet direction to follow angular momentum direction*/
  bp->jet_direction[0] = bp->angular_momentum_direction[0];
  bp->jet_direction[1] = bp->angular_momentum_direction[1];
  bp->jet_direction[2] = bp->angular_momentum_direction[2];
- /* End of CBP update */ - to black_holes_first_init_bpart.```
+ /* End of CBP update */ - to black_holes_first_init_bpart.
+```
 
 and 
 
-```black_holes_create_from_gas()
+```
+black_holes_create_from_gas()
 
  /* CBP - assume that black hole has small initial spin */
    bp->spin = props->subgrid_seed_spin;
@@ -91,6 +98,7 @@ and
    bp->jet_direction[1] = bp->angular_momentum_direction[1];
    bp->jet_direction[2] = bp->angular_momentum_direction[2];
 
-   /* End of CBP update */ ```
+   /* End of CBP update */ 
+```
 
 Note that you'll need to add `ObsidianAGN:subgrid_seed_spin` to the parameter file (with a value between 0 and 1).
