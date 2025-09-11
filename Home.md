@@ -3,6 +3,12 @@
 2. [Pawsey Setonix](Installation-Notes#installing-on-pawsey-setonix)
 3. [Ngarrgu Tindebeek](Installation-Notes#installing-on-ngarrgu-tindebeek)
 
+## Test run data
+1. Here is the parameter file - [swimba_s12.5n128.yml](https://www.dropbox.com/scl/fi/fyd567uteiqrf6ju5ml1n/swimba_s12.5n128.yml?rlkey=hqqaccwpsqdd5tclylqyni8dd&dl=0)
+2. Here are the ICs - [ics_m12.5n128_jenny.hdf5](https://www.dropbox.com/scl/fi/hhftsinui19iioaextpi0/ics_m12.5n128_jenny.hdf5?rlkey=z7k3txbeui7e68lfiu8bu1xlk&dl=0)
+
+Note that you'll need to edit parts of the parameter file to correctly pick up the path to the ICs, as well as paths to cooling functions, etc... That will be machine specific.
+
 ## ObsidianAGN - spin-dependent feedback
 1. [Initialise the black hole](Home#initialise-the-black-hole)
 
