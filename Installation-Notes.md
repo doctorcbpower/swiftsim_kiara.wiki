@@ -14,7 +14,9 @@ Use
 
 and  
 
-> `./configure --enable-mpi --with-subgrid=Obsidian --enable-obsidian-debugging-checks --with-hydro=gasoline --with-kernel=wendland-C2 --with-hdf5 --with-grackle=${HOME}/Codes/grackle_kiara --with-fftw=/opt/homebrew/Cellar/fftw/3.3.10_2 --with-gsl=/opt/homebrew/Cellar/gsl/2.8/ --disable-compiler-warnings --disable-doxygen-doc --disable-hand-vec`.
+```
+./configure --enable-mpi --with-subgrid=Obsidian --enable-obsidian-debugging-checks --with-hydro=gasoline --with-kernel=wendland-C2 --with-hdf5 --with-grackle=${HOME}/Codes/grackle_kiara --with-fftw=/opt/homebrew/Cellar/fftw/3.3.10_2 --with-gsl=/opt/homebrew/Cellar/gsl/2.8/ --disable-compiler-warnings --disable-doxygen-doc --disable-hand-vec
+```
 
 The final set of options are necessary for compiling on Mac OS X with a clang based compiler.
 
@@ -22,7 +24,9 @@ The final set of options are necessary for compiling on Mac OS X with a clang ba
 
 Make sure the following modules are loaded;
 
-> module load cray-mpich/8.1.32 fftw/3.3.10 gsl/2.8 cray-hdf5/1.12.2.11
+```
+module load cray-mpich/8.1.32 fftw/3.3.10 gsl/2.8 cray-hdf5/1.12.2.11
+```
 
 1. To install grackle, use the kiara branch with crackle and use [Make.mach.setonix](https://www.dropbox.com/scl/fi/e3qse8y2o9cbgi9oj9hdd/Make.mach.setonix?rlkey=g8wok6v2vgo20up2udj0fo6k6&dl=0).
 
@@ -30,7 +34,9 @@ Make sure the following modules are loaded;
 
 3. Configure with
 
-> ./configure LIBS="-lmetis" CFLAGS="-O2 -Wno-stringop-overflow" --enable-mpi --with-subgrid=Obsidian --enable-obsidian-debugging-checks --with-hydro=gasoline --with-kernel=wendland-C2 --with-hdf5 --with-grackle=/software/projects/pawsey1164/cpower/grackle_kiara --with-parmetis --with-fftw
+```
+./configure LIBS="-lmetis" CFLAGS="-O2 -Wno-stringop-overflow" --enable-mpi --with-subgrid=Obsidian --enable-obsidian-debugging-checks --with-hydro=gasoline --with-kernel=wendland-C2 --with-hdf5 --with-grackle=/software/projects/pawsey1164/cpower/grackle_kiara --with-parmetis --with-fftw
+```
 
 4. To run, use this [bash submission script](https://www.dropbox.com/scl/fi/dmbk36c5gbvlu37odtfzm/submit_on_setonix.bash?rlkey=lir2yvnvvc15i1jkkoxn0tfrj&dl=0) which uses 64 cores on a node - 2 MPI ranks and 32 threads per rank.
 
