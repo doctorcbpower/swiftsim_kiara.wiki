@@ -4,7 +4,7 @@ I've done this on my macbook pro (2020 M1).
 
 1. To install grackle, use the kiara branch with crackle and use [Make.mach.darwin](https://www.dropbox.com/scl/fi/x0sdubniy1nhcocybuuxb/Make.mach.darwin?rlkey=5y4e4zk9oigu4uxqrxs9vomjy&dl=0) (modified for your flavour of home-brew).
 
-2. To configure swiftsim_kiara, modify the configure.ac as recommended by Balu but omitting 
+2. To configure swiftsim_kiara, modify the [configure.ac](https://www.dropbox.com/scl/fi/gljz8sl1ciaa8dihq3cw5/configure.ac_for_macosx?rlkey=uklilrwa3ck7ir60ut9qypvmw&dl=0) as recommended by Balu but omitting 
 
 > `-Wl,-rpath=$with_grackle/lib` 
 
@@ -26,7 +26,7 @@ Make sure the following modules are loaded;
 
 1. To install grackle, use the kiara branch with crackle and use [Make.mach.setonix](https://www.dropbox.com/scl/fi/e3qse8y2o9cbgi9oj9hdd/Make.mach.setonix?rlkey=g8wok6v2vgo20up2udj0fo6k6&dl=0).
 
-2. To configure swiftsim_kiara, modify the configure.ac as recommended by Balu.
+2. To configure swiftsim_kiara, modify the [configure.ac](https://www.dropbox.com/scl/fi/yd5sa3zwodp5ixewauw93/configure.ac_for_setonix?rlkey=8idzc7fia18llw6hri6qcwcjo&dl=0) as recommended by Balu.
 
 3. Configure with
 
