@@ -1,6 +1,6 @@
 ## Installing on Mac OS X
 
-I've done this on my macbook pro (2020 M1).
+I've done this on my macbook pro (2020 M1) and mac pro (2023 M2 Pro).
 
 1. To install grackle, use the kiara branch with crackle and use [Make.mach.darwin](https://www.dropbox.com/scl/fi/x0sdubniy1nhcocybuuxb/Make.mach.darwin?rlkey=5y4e4zk9oigu4uxqrxs9vomjy&dl=0) (modified for your flavour of home-brew).
 
@@ -19,6 +19,13 @@ and
 ```
 
 The final set of options are necessary for compiling on Mac OS X with a clang based compiler.
+
+Note that I found it necessary to set the following environment variables on my mac pro so the compiler could pick up the correct header files;
+
+```
+export C_INCLUDE_PATH=$(xcrun --show-sdk-path)/usr/include        
+export CPLUS_INCLUDE_PATH=$(xcrun --show-sdk-path)/usr/include
+```
 
 ## Installing on Pawsey Setonix
 
