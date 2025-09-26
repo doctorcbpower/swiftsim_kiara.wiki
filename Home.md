@@ -73,7 +73,7 @@ black_hole_props_init()
 In `black_holes/Obsidian/black_holes.h` add the following,   
 
 ```
-black_holes_init_bpart()
+black_holes_first_init_bpart()
  
  /* CBP - allow for jet direction to follow angular momentum direction*/
  bp->jet_direction[0] = bp->angular_momentum_direction[0];
