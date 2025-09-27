@@ -9,6 +9,10 @@
 
 Note that you'll need to edit parts of the parameter file to correctly pick up the path to the ICs, as well as paths to cooling functions, etc... That will be machine specific.
 
+3. Here is a script to convert AGORA ICs to SWIFT (and GADGET4, and Arepo) format - [convert_agora.py](https://www.dropbox.com/scl/fi/y1ceupwg36wglus0a2jbw/convert_agora.py?rlkey=2ictvu74bbv3unb1q09vd9hgx&dl=0) - you'll need my analysistools module installed.
+
+4. Here are low resolution AGORA disc ICs - contains a gas and stellar disc, a bulge, and a halo - [agore_galaxy_low_swift.hdf5](https://www.dropbox.com/scl/fi/6izwv4hdclq2npdy5aem1/agora_galaxy_low_swift.hdf5?rlkey=gbdp70ashs1rv3xxo6vaoezd5&dl=0)
+
 ## ObsidianAGN - spin-dependent feedback
 1. [Initialise the black hole](Home#initialise-the-black-hole)
 
