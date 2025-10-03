@@ -110,5 +110,16 @@ black_holes_create_from_gas()
 
    /* End of CBP update */ 
 ```
+In `black_holes/Obsidian/black_holes_part.h` add the following,   
+```
+/*! CBP - BH dimensionless spin */
+  float spin;
+
+  /*! CBP - normalized spin/angular momentum vector of the BH */
+  float angular_momentum_direction[3];
+
+  /*! CBP - current jet direction. */
+  float jet_direction[3];
+```
 
 Note that you'll need to add `ObsidianAGN:subgrid_seed_spin` to the parameter file (with a value between 0 and 1).
