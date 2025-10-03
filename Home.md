@@ -112,6 +112,8 @@ black_holes_create_from_gas()
 ```
 In `black_holes/Obsidian/black_holes_part.h` add the following,   
 ```
+struct black_holes_props{}
+
 /*! CBP - BH dimensionless spin */
   float spin;
 
