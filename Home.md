@@ -15,7 +15,7 @@ Note that you'll need to edit parts of the parameter file to correctly pick up t
 
 ## Active Branches
 ### ObsidianAGN - spin-dependent feedback
-1. [Initialise the black hole](Home#initialise-the-black-hole)
+1. [Initialise the black hole](ObsidianAGN-%E2%80%90-tracking-black-hole-spin)
 ### Kiara - tracking dust evolution
 1. 
 
