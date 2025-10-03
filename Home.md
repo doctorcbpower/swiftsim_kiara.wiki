@@ -50,6 +50,3 @@ Note that you'll need to edit parts of the parameter file to correctly pick up t
 6. The bit that activates the tasks (including black holes) is accessed via engine_prepare in const int drifted_all = engine_prepare(e);, which in turn calls engine_rebuild(e, repartitioned, 0);, which in turn calls engine_maketasks(e); in src/engine_maketasks.c. Here black hole specific tasks are added using engine_addtasks_send and engine_addtasks_recv, and made available to the scheduler via threadpool_map.
 
 7. engine_launch then launches the tasks -
-
-## Code Modifications
-1. ObsidianAGN model - [details](ObsidianAGN-%E2%80%90-tracking-black-hole-spin) 
