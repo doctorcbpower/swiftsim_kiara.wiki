@@ -46,7 +46,7 @@ which is true for AGB stars with C/O>1, while for C/O<1, AGB and SNeII contribut
 This corresponds to Equations 2 and 3 in Li et al. (2021).
 
 ## Chemistry
-In `chemistry_iact.h`, dust is spread across neighbouring particles using the same weighting that is used for metals.
+In `chemistry_iact.h`, function `void firehose_evolve_particle_sym`, dust is spread across neighbouring particles using the same weighting that is used for metals.
 ```
 /* Spread dust masses between particles */
   const float pi_dust_mass = pi->cooling_data.dust_mass;
