@@ -45,4 +45,59 @@ which is true for AGB stars with C/O>1, while for C/O<1, AGB and SNeII contribut
 ```
 This corresponds to Equations 2 and 3 in Li et al. (2021).
 
+## Chemistry
+In `chemistry_iact.h`, dust is spread across neighbouring particles using the same weighting that is used for metals.
+```
+/* Spread dust masses between particles */
+  const float pi_dust_mass = pi->cooling_data.dust_mass;
+  const float pj_dust_mass = pj->cooling_data.dust_mass;
+
+  const float dust_wt_ii = pii_weight * pi_dust_mass;
+  const float dust_wt_ij = pij_weight * pi_dust_mass;
+  const float dust_wt_ji = pji_weight * pj_dust_mass;
+  const float dust_wt_jj = pjj_weight * pj_dust_mass;
+
+  const float new_pi_dust_mass = dust_wt_ii + dust_wt_ij;
+  const float new_pj_dust_mass = dust_wt_ji + dust_wt_jj;
+  chi->dm_dust += new_pi_dust_mass - pi_dust_mass;
+  chj->dm_dust += new_pj_dust_mass - pj_dust_mass;
+
+  /* Spread individual dust elements */
+  for (int elem = 0; elem < chemistry_element_count; ++elem) {
+    /* Exchange metals */
+    const float term_ii = wt_ii * chi->metal_mass_fraction[elem];
+    const float term_ij = wt_ij * chj->metal_mass_fraction[elem];
+    const float term_jj = wt_jj * chj->metal_mass_fraction[elem];
+    const float term_ji = wt_ji * chi->metal_mass_fraction[elem];
+
+    const float old_pi_Z_mass = mi * chi->metal_mass_fraction[elem];
+    const float new_pi_Z_mass = term_ii + term_ij;
+    const float old_pj_Z_mass = mj * chj->metal_mass_fraction[elem];
+    const float new_pj_Z_mass = term_jj + term_ji;
+
+    chi->dm_Z[elem] += new_pi_Z_mass - old_pi_Z_mass;
+    chj->dm_Z[elem] += new_pj_Z_mass - old_pj_Z_mass;
+
+    /* Exchange dust metals */
+    const float pi_dust_frac = pi->cooling_data.dust_mass_fraction[elem];
+    const float pj_dust_frac = pj->cooling_data.dust_mass_fraction[elem];
+
+    /* Particle i */
+    const float old_pi_dust_mass_Z = pi_dust_frac * pi_dust_mass;
+
+    const float dust_term_ii = dust_wt_ii * pi_dust_frac;
+    const float dust_term_ij = dust_wt_ij * pj_dust_frac;
+    const float new_pi_dust_mass_Z = dust_term_ii + dust_term_ij;
+
+    chi->dm_dust_Z[elem] += new_pi_dust_mass_Z - old_pi_dust_mass_Z;
+
+    /* Particle j */
+    const float old_pj_dust_mass_Z = pj_dust_frac * pj_dust_mass;
+
+    const float dust_term_jj = dust_wt_jj * pj_dust_frac;
+    const float dust_term_ji = dust_wt_ji * pi_dust_frac;
+    const float new_pj_dust_mass_Z = dust_term_jj + dust_term_ji;
+
+    chj->dm_dust_Z[elem] += new_pj_dust_mass_Z - old_pj_dust_mass_Z;
+```
 ## Modelling the growth of dust grains
