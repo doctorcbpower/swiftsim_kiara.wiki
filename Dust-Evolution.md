@@ -100,4 +100,35 @@ In `chemistry_iact.h`, function `void firehose_evolve_particle_sym`, dust is spr
 
     chj->dm_dust_Z[elem] += new_pj_dust_mass_Z - old_pj_dust_mass_Z;
 ```
+## Dust Destruction
+In `black_holes_iact.h`, function `void runner_iact_nonsym_bh_gas_feedback`, dust destruction is modelled as follows;
+```
+   /* Destroy all dust in ADAF-"touched" gas and the jet */
+    if (jet_flag || E_inject > 0.) {
+#if COOLING_GRACKLE_MODE >= 2
+      const float old_dust_mass = pj->cooling_data.dust_mass;
+      pj->cooling_data.dust_mass = 0.f;
+      float new_Z_total = 0.f;
+      pj->chemistry_data.metal_mass_fraction_total = 0.f;
+      for (int elem = chemistry_element_He; 
+              elem < chemistry_element_count; ++elem) {
+        const float old_metal_mass_elem = 
+            pj->chemistry_data.metal_mass_fraction[elem] * hydro_get_mass(pj);
+        const float old_dust_mass_elem =
+            pj->cooling_data.dust_mass_fraction[elem] * old_dust_mass;
+
+        pj->chemistry_data.metal_mass_fraction[elem] = 
+            (old_metal_mass_elem + old_dust_mass_elem) / hydro_get_mass(pj);
+
+        if (elem != chemistry_element_H && elem != chemistry_element_He) {
+          new_Z_total += pj->chemistry_data.metal_mass_fraction[elem];
+        }
+
+        pj->cooling_data.dust_mass_fraction[elem] = 0.f;
+      }
+
+      pj->chemistry_data.metal_mass_fraction_total = new_Z_total;
+#endif
+    }
+```
 ## Modelling the growth of dust grains
