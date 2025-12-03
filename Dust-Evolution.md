@@ -139,8 +139,6 @@ Dust parameters are declared in `cooling/KIARA/cooling_properties.h`. Note that,
 *! For dust model, need self-enrichment up to a small metallicity to kick-start dust */
   double self_enrichment_metallicity;
 ```
-Dust properties such as mass, temperature, and mass fraction, are defined in `cooling_struct.h` and are part of the `struct cooling_part_data`.
-
 In `cooling_io.h`,
 ```
 /* These are dust parameters for KIARA's dust model (MODE>=2); irrelevant otherwise */
@@ -168,4 +166,9 @@ In `cooling_io.h`,
       parser_get_opt_param_double(parameter_file, 
                                   "KIARACooling:dust_growth_tauref", 1.0);
 ```
+Dust properties such as mass, temperature, and mass fraction, are defined in `cooling_struct.h` and are part of the `struct cooling_part_data`.
+
+In `cooling.c`, the dust is coupled to grackle.
+
+
 ## Modelling the growth of dust grains
