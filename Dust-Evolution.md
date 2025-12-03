@@ -7,7 +7,7 @@ void feedback_dust_production_condensation(
                             const struct feedback_props* fb_props,
                             double delta_metal_mass[chemistry_element_count]) 
 ```
-Here
+The age of the star is used to separate SNeII from AGB stars. At this point,
 ```
 const double C_minus_O = delta_metal_mass[chemistry_element_C] - delta_metal_mass[chemistry_element_O];
 ```
