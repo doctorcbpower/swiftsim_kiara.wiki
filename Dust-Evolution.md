@@ -131,4 +131,41 @@ In `black_holes_iact.h`, function `void runner_iact_nonsym_bh_gas_feedback`, dus
 #endif
     }
 ```
+
+## I/O
+
+Dust parameters are declared in `cooling/KIARA/cooling_properties.h`. Note that,
+```
+*! For dust model, need self-enrichment up to a small metallicity to kick-start dust */
+  double self_enrichment_metallicity;
+```
+Dust properties such as mass, temperature, and mass fraction, are defined in `cooling_struct.h` and are part of the `struct cooling_part_data`.
+
+In `cooling_io.h`,
+```
+/* These are dust parameters for KIARA's dust model (MODE>=2); irrelevant otherwise */
+  cooling->dust_destruction_eff =
+      parser_get_opt_param_double(parameter_file, 
+                                  "KIARACooling:dust_destruction_eff", 0.3);
+
+  cooling->dust_sne_coeff =
+      parser_get_opt_param_double(parameter_file, 
+                                  "KIARACooling:dust_sne_coeff", 1.0);
+
+  cooling->dust_sne_shockspeed =
+      parser_get_opt_param_double(parameter_file, 
+                                  "KIARACooling:dust_sne_shockspeed", 100.0);
+
+  cooling->dust_grainsize =
+      parser_get_opt_param_double(parameter_file, 
+                                  "KIARACooling:dust_grainsize", 0.1);
+
+  cooling->dust_growth_densref =
+      parser_get_opt_param_double(parameter_file, 
+                                  "KIARACooling:dust_growth_densref", 2.3e-20);
+
+  cooling->dust_growth_tauref =
+      parser_get_opt_param_double(parameter_file, 
+                                  "KIARACooling:dust_growth_tauref", 1.0);
+```
 ## Modelling the growth of dust grains
