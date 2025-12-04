@@ -43,7 +43,7 @@ which is true for AGB stars with C/O>1, while for C/O<1, AGB and SNeII contribut
                     + fb_props->delta_AGBCOL1[chemistry_element_Fe] * 
                           delta_metal_mass[chemistry_element_Fe] / 55.845); 
 ```
-This corresponds to Equations 2 and 3 in Li et al. (2021).
+This corresponds to Equations 2 and 3 in Li et al. (2021), and Equations 1 to 3 in Li et al. (2019).
 
 ## Chemistry
 In `chemistry_iact.h`, function `void firehose_evolve_particle_sym`, dust is spread across neighbouring particles using the same weighting that is used for metals.
